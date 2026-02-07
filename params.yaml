@@ -1,0 +1,36 @@
+data:
+  source_path: data/raw/Heart_Disease_Prediction.csv
+  ingested_path: data/raw/heart_raw.csv
+  cleaned_path: data/interim/heart_cleaned.csv
+  train_path: data/processed/train.csv
+  test_path: data/processed/test.csv
+  target_col: heart_disease
+  test_size: 0.2
+  random_state: 42
+
+preprocessing:
+  categorical_cols:
+    - sex
+    - chest_pain_type
+    - fbs_over_120
+    - ekg_results
+    - exercise_angina
+    - slope_of_st
+    - number_of_vessels_fluro
+    - thallium
+
+feature_engineering:
+  feature_summary_path: artifacts/feature_summary.json
+
+model:
+  algorithm: random_forest
+  random_forest:
+    n_estimators: 300
+    max_depth: 12
+    min_samples_split: 4
+    min_samples_leaf: 2
+    random_state: 42
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: heart-disease-pipeline

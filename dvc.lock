@@ -1,0 +1,186 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: data/raw/Heart_Disease_Prediction.csv
+      hash: md5
+      md5: 188af6656953a54b503a21d3ab98ae85
+      size: 11928
+    - path: params.yaml
+      hash: md5
+      md5: 39f40b629555a7ef45257c5af6d2ec2e
+      size: 802
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 59e4ef31414b41dd5f0512b525c0416a
+      size: 590
+    - path: src/utils.py
+      hash: md5
+      md5: cc8b00559e063745f0c38320919bb573
+      size: 1079
+    params:
+      params.yaml:
+        data.ingested_path: data/raw/heart_raw.csv
+        data.source_path: data/raw/Heart_Disease_Prediction.csv
+    outs:
+    - path: data/raw/heart_raw.csv
+      hash: md5
+      md5: 188af6656953a54b503a21d3ab98ae85
+      size: 11928
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/raw/heart_raw.csv
+      hash: md5
+      md5: 188af6656953a54b503a21d3ab98ae85
+      size: 11928
+    - path: params.yaml
+      hash: md5
+      md5: 39f40b629555a7ef45257c5af6d2ec2e
+      size: 802
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: 3729228d065708b2d735b7510005e161
+      size: 1986
+    - path: src/utils.py
+      hash: md5
+      md5: cc8b00559e063745f0c38320919bb573
+      size: 1079
+    params:
+      params.yaml:
+        data.cleaned_path: data/interim/heart_cleaned.csv
+        data.target_col: heart_disease
+        preprocessing.categorical_cols:
+        - sex
+        - chest_pain_type
+        - fbs_over_120
+        - ekg_results
+        - exercise_angina
+        - slope_of_st
+        - number_of_vessels_fluro
+        - thallium
+    outs:
+    - path: data/interim/heart_cleaned.csv
+      hash: md5
+      md5: 9f046c9bee596aa402bda50726693a37
+      size: 10412
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/interim/heart_cleaned.csv
+      hash: md5
+      md5: 9f046c9bee596aa402bda50726693a37
+      size: 10412
+    - path: params.yaml
+      hash: md5
+      md5: 39f40b629555a7ef45257c5af6d2ec2e
+      size: 802
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: da047eef06614beb4aa223e98064614a
+      size: 2491
+    - path: src/utils.py
+      hash: md5
+      md5: cc8b00559e063745f0c38320919bb573
+      size: 1079
+    params:
+      params.yaml:
+        data.random_state: 42
+        data.target_col: heart_disease
+        data.test_path: data/processed/test.csv
+        data.test_size: 0.2
+        data.train_path: data/processed/train.csv
+        feature_engineering.feature_summary_path: artifacts/feature_summary.json
+    outs:
+    - path: artifacts/feature_summary.json
+      hash: md5
+      md5: 5344747d802d7b5df0cc90bbc4ce2c45
+      size: 488
+    - path: data/processed/test.csv
+      hash: md5
+      md5: a0329514934efbb64e7512ef3d59f6b0
+      size: 4352
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 5dbf56643dd136a11a1e5335fb47b061
+      size: 16458
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 5dbf56643dd136a11a1e5335fb47b061
+      size: 16458
+    - path: params.yaml
+      hash: md5
+      md5: 39f40b629555a7ef45257c5af6d2ec2e
+      size: 802
+    - path: src/model_building.py
+      hash: md5
+      md5: 4ca25b1aa873881397516f3d8f21ae8a
+      size: 2160
+    - path: src/utils.py
+      hash: md5
+      md5: cc8b00559e063745f0c38320919bb573
+      size: 1079
+    params:
+      params.yaml:
+        data.target_col: heart_disease
+        model.algorithm: random_forest
+        model.random_forest.max_depth: 12
+        model.random_forest.min_samples_leaf: 2
+        model.random_forest.min_samples_split: 4
+        model.random_forest.n_estimators: 300
+        model.random_forest.random_state: 42
+        preprocessing.categorical_cols:
+        - sex
+        - chest_pain_type
+        - fbs_over_120
+        - ekg_results
+        - exercise_angina
+        - slope_of_st
+        - number_of_vessels_fluro
+        - thallium
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 32a7957dda159385950d7af285e9e2af
+      size: 1487538
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: a0329514934efbb64e7512ef3d59f6b0
+      size: 4352
+    - path: models/model.pkl
+      hash: md5
+      md5: 32a7957dda159385950d7af285e9e2af
+      size: 1487538
+    - path: params.yaml
+      hash: md5
+      md5: 39f40b629555a7ef45257c5af6d2ec2e
+      size: 802
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: 3949b3488717216a53ce24d712a913ae
+      size: 2639
+    - path: src/utils.py
+      hash: md5
+      md5: cc8b00559e063745f0c38320919bb573
+      size: 1079
+    params:
+      params.yaml:
+        data.target_col: heart_disease
+        mlflow.experiment_name: heart-disease-pipeline
+        mlflow.tracking_uri: sqlite:///mlflow.db
+    outs:
+    - path: reports/confusion_matrix.png
+      hash: md5
+      md5: a945342f1b371bb78ab7f4e7c7830e2f
+      size: 22098
+    - path: reports/metrics.json
+      hash: md5
+      md5: 6f28eb5e50f6e754df9067d1dbe39c68
+      size: 161

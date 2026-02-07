@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+logs/
+artifacts/
+
+# DVC stuff
+.dvc/cache/
+
+# artifacts (tracked by DVC, not git)
+data/raw/*.csv
+data/interim/
+data/processed/
+models/
+reports/
+
+# MLflow local artifacts
+mlruns/
+mlflow.db
